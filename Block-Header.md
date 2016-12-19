@@ -51,10 +51,6 @@ This is the primary nonce field and may be set to anything.
 
 This stores the block and the witness merkle roots.
 
-### Hash Previous Slow Block
-
-Hash of the header of the most recent slow block.
-
 ### Hash Highway
 
 Hash of the most recent block that has more leading zeros than the previous block.
