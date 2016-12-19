@@ -42,8 +42,10 @@ This is the primary nonce field and may be set to anything.
     uint8_le pool_bits
     uint256_le pool_nonce
     uint64_le fee_pool
+    uint64_le circulation
     uint32_le block_height
     uint32_le timestamp_upper
+    int16_le[10] timestamp_offsets
 
 ### Merkle Root
 
@@ -81,6 +83,10 @@ This field can be set to anything.  Pool operators should set it to a random val
 
 This field stores the total in the fee pool after this block.
 
+### Circulation
+
+The total number of currency in circulation.
+
 ### Block Height
 
 The length of the block chain at this block.  The first block has a height of 1.
@@ -88,3 +94,7 @@ The length of the block chain at this block.  The first block has a height of 1.
 ### Timestamp Upper
 
 The upper four bytes of the timestamp.
+
+### Timestamp Offsets
+
+An array of timestamp offsets for the previous 10 blocks.  The timestamp for each block is equal to the sum of the offset and the timestamp of the current block.
