@@ -1,4 +1,4 @@
-The block header consists of 2 headers.
+The block header consists of 3 linked headers.
 
 ## Primary Header
 
@@ -37,19 +37,10 @@ This is the primary nonce field and may be set to anything.
 
 ## Secondary Header
 
-    uint256_le merkle_root
-    uint256_le hash_highway
-    uint8_le pool_bits
-    uint256_le pool_nonce
-    uint64_le fee_pool
-    uint64_le circulation
-    uint32_le block_height
-    uint32_le timestamp_upper
-    int16_le[10] timestamp_offsets
-
-### Merkle Root
-
-This stores the block and the witness merkle roots.
+    uint256 hash_highway
+    uint8 pool_bits
+    uint256 pool_nonce
+    uint256 hash_tertiary_header
 
 ### Hash Highway
 
@@ -75,17 +66,46 @@ The digest of the block is defined as follows.
 
 This field can be set to anything.  Pool operators should set it to a random value.
 
+### Hash Tertiary Header
+
+This field is set to the hash of the block's tertiary header
+
+## Tertiary Header
+
+    uint256_le transactions_merkle_root
+    uint256_le witness_merkle_root
+    uint64_le secondary_nonce
+    uint64_le fee_pool
+    uint64_le circulation
+    uint32_le block_height
+    uint32_le timestamp_upper
+    int16_le[10] timestamp_offsets
+
+### Transactions Merkle Root
+
+The transaction merkle root.
+
+### Witness Merkle Root
+
+The witness merkle root.
+
+### Secondary Nonce
+
+The secondary nonce
+
 ### Fee Pool
 
 This field stores the total in the fee pool after this block.
 
 ### Circulation
 
-The total number of currency in circulation.
+The total amount of currency in circulation.
 
 ### Block Height
 
 The length of the block chain at this block.  The first block has a height of 1.
+
+Full blocks have a height evenly divisible by 16.
 
 ### Timestamp Upper
 
