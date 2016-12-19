@@ -1,3 +1,5 @@
+![Seecoin Banner](https://raw.githubusercontent.com/wiki/seercoin/seercoinconsensus/images/seercoinBanner512.png)
+
 # Seercoin Consensus Library
 
 Seercoin is a crytocurrency with local validation of transactions and blocks.  Each block can be validated as a standalone object and a chain of valid blocks is a valid blockchain.  Likewise, each transaction when combined with the required witness data can be validated.  This allows validation of blocks in a distributed fashion.
