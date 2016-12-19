@@ -35,7 +35,7 @@ This is the block hash target expressed in Bitcoin bits format.
 
 This is the primary nonce field and may be set to anything.
 
-## Secondary Nonce
+## Secondary Header
 
     uint256_le merkle_root
     uint256_le hash_highway
